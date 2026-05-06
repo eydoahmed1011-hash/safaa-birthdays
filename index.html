@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى الكنز الأغلى - صافي 👑</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&family=Dancing+Script:wght@700&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS VARIABLES FOR NEON STYLE */
+        :root { 
+            --gold: #ffd700; 
+            --pink: #ff4d6d; 
+            --purple: #9d4edd;
+            --deep-bg: #030106; 
+            --glass: rgba(255, 255, 255, 0.05);
+            --neon-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--deep-bg); 
+            color: #fff; 
+            font-family: 'Cairo', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        /* --- 1. THE EPIC INTRO (STRICT VISIBILITY) --- */
+        #intro-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a051d 0%, #030106 100%);
+            z-index: 9999; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center;
+        }
+
+        .intro-box {
+            padding: 40px; border-radius: 30px; border: 1px solid var(--purple);
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+            animation: borderGlow 2s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            from { box-shadow: 0 0 10px var(--purple); }
+            to { box-shadow: 0 0 30px var(--pink); }
+        }
+
+        .intro-title {
+            font-family: 'Lalezar'; font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--gold); margin-bottom: 15px;
+            opacity: 0; animation: fadeIn 1.5s forwards 0.5s;
+        }
+
+        .intro-subtitle {
+            font-size: 1.5rem; color: #eee; margin-bottom: 30px;
+            opacity: 0; animation: fadeIn 1.5s forwards 1.2s;
+        }
+
+        .bday-love-text {
+            font-family: 'Dancing Script', cursive; font-size: 3.5rem;
+            color: #fff; text-shadow: 0 0 20px var(--pink);
+            display: block; margin-bottom: 40px;
+            opacity: 0; animation: fadeIn 1.5s forwards 2s;
+        }
+
+        .enter-btn {
+            padding: 20px 60px; background: transparent; border: 2px solid var(--gold);
+            color: var(--gold); font-size: 1.6rem; cursor: pointer; border-radius: 50px;
+            font-family: 'Cairo'; transition: 0.5s;
+            opacity: 0; animation: fadeIn 1s forwards 2.8s;
+        }
+        .enter-btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 50px var(--gold); transform: scale(1.1); }
+
+        /* --- 2. MAIN CONTENT SCENE --- */
+        #main-content { display: none; opacity: 0; transition: 2s; }
+        .canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .content-wrapper { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+        /* SECTIONS & REVEAL SYSTEM */
+        .reveal { 
+            opacity: 0; transform: translateY(30px); transition: 1.2s ease-out; 
+            margin-bottom: 60px; width: 100%; 
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        header { height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-radius: 35px; border: 1px solid rgba(255, 215, 0, 0.15);
+            padding: 40px; line-height: 2.2; position: relative; overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .glass-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: rotate(45deg); transition: 0.5s;
+        }
+
+        .section-title {
+            color: var(--gold); font-family: 'Lalezar'; font-size: 2.5rem;
+            margin-bottom: 30px; text-align: center; display: block;
+        }
+
+        .highlight { color: var(--pink); font-weight: 900; font-size: 1.3rem; }
+
+        /* VIDEO STYLING */
+        .video-box {
+            position: relative; padding-bottom: 56.25%; height: 0; border-radius: 25px;
+            overflow: hidden; border: 2px solid var(--purple); margin: 25px 0;
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.3);
+        }
+        .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* GRID SYSTEM */
+        .traits-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
+        .trait-pill {
+            background: rgba(157, 78, 221, 0.1); border: 1px solid var(--purple);
+            padding: 15px; border-radius: 20px; text-align: center; font-weight: bold;
+            transition: 0.4s;
+        }
+        .trait-pill:hover { background: var(--purple); color: #fff; transform: translateY(-10px); }
+
+        /* TIMELINE SECTION */
+        .timeline { border-right: 2px dashed var(--gold); padding-right: 20px; margin-right: 10px; }
+        .time-item { margin-bottom: 30px; position: relative; }
+        .time-item::after {
+            content: '❤'; position: absolute; right: -31px; top: 5px;
+            background: var(--deep-bg); color: var(--gold);
+        }
+
+        /* THE GIFT BLOOM */
+        .gift-trigger { font-size: 130px; cursor: pointer; transition: 0.6s; margin: 50px 0; display: inline-block; }
+        .gift-trigger:hover { transform: scale(1.3) rotate(15deg); filter: drop-shadow(0 0 30px var(--gold)); }
+
+        #secret-letter {
+            display: none; background: rgba(10, 5, 15, 0.98); border: 3px solid var(--gold);
+            padding: 50px; border-radius: 40px; margin-top: 40px; text-align: right;
+            box-shadow: 0 0 100px rgba(255, 215, 0, 0.2); animation: slideUp 1.5s forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(150px); } to { opacity: 1; transform: translateY(0); } }
+
+        footer { text-align: center; padding: 100px 0 50px; font-family: 'Dancing Script'; color: var(--gold); font-size: 2rem; }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div class="intro-box">
+            <h2 class="intro-title">لأكتر إنسانة غالية في العالم</h2>
+            <h1 class="intro-subtitle">المكان ده متصمم مخصوص عشان عيون صافي ❤️</h1>
+            <span class="bday-love-text">Happy Birthday to my Love</span>
+            <button id="enter-btn" class="enter-btn">اضغطي هنا يا ملكتي ✨</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="canvas-container">
+            <canvas id="bg-canvas"></canvas>
+        </div>
+
+        <div class="content-wrapper">
+            
+            <header class="reveal">
+                <h1 style="font-family: 'Lalezar'; font-size: 6rem; color: var(--gold); text-shadow: 0 0 30px var(--purple);">صافي 👑</h1>
+                <div class="glass-card" style="border-radius: 100px; border: 2px solid var(--pink); padding: 20px 60px;">
+                    <p style="font-size: 1.5rem;">بقالنا مع بعض <span style="font-size: 4rem; color: var(--pink); font-weight: 900;">37 يوم</span> ❤️</p>
+                    <p>Du bist mein Ein und Alles (إنتي كل شيء بالنسبة لي)</p>
+                </div>
+            </header>
+
+            <section class="reveal">
+                <div class="glass-card">
+                    <h2 class="section-title">الأغنية دي بتفكرني بيكي 🎵</h2>
+                    <div class="video-box">
+                        <iframe src="https://www.youtube.com/embed/w7JBHSx5ScA" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <h2 class="section-title">حكاياتنا اللي في قلبي 📸</h2>
+                <div class="glass-card">
+                    <div class="timeline">
+                        <div class="time-item">
+                            <span class="highlight">صور الطفولة:</span> فاكرة لما بعتلك صوري وأنا صغير؟ انبهارك بيهم خلانى أحس إنك مهتمة بكل تفصيلة في حياتي القديمة والجديدة.
+                        </div>
+                        <div class="time-item">
+                            <span class="highlight">التضحية الكبيرة:</span> يوم ما مسحتي أكونتك الأساسي عشاني.. الموقف ده حفر مكانك في قلبي أكتر، عرفت إنك مستعدة تتنازلي عن أي حاجة عشان نفضل مع بعض.
+                        </div>
+                        <div class="time-item">
+                            <span class="highlight">أول "بحبك":</span> كل كلمة حب طلعت منك كانت بتبني جوايا عالم جديد، عالم إنتي بس الملكة فيه.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <h2 class="section-title">إنتي بالنسبة لي إيه؟ ✨</h2>
+                <div class="glass-card">
+                    <p>بصي يا صافي.. لما بتختفي شوية عني، بحس إن الوقت واقف، بفضل أبص في الساعة وأقول "هي فين؟".</p>
+                    <p>لكن أول ما الشات يتفتح، بحس إن الروح ردت فيا.. <span class="highlight">Mein Schatz</span> (يا كنزي)، إنتي الـ Safe Place اللي بهرب فيه من أي نكد أو مشاكل بشوفها في يومي.</p>
+                    <p style="margin-top: 20px; border-top: 1px solid var(--glass); padding-top: 20px;">
+                        إنتي زي <span class="highlight">One Piece</span>.. الكنز اللي العالم كله بيدور عليه، وأنا الحمد لله كنت المحظوظ اللي لقاه.
+                    </p>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <h2 class="section-title">ساعات نص الليل 🌙</h2>
+                <div class="glass-card">
+                    <p>أحلى لحظات هي اللي بنقضيها بليل.. نبعت ريلز ونضحك، نحكي في تافهات ومواضيع عميقة.. الساعات دي هي اللي بتخليني أنام ومبتسم.. شكراً إنك موجودة في يومي.</p>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <h2 class="section-title">كلمات من قلبي بالألماني 🇩🇪</h2>
+                <div class="traits-container">
+                    <div class="trait-pill">Ich liebe dich<br>(أحبك)</div>
+                    <div class="trait-pill">Du bist schön<br>(أنتي جميلة)</div>
+                    <div class="trait-pill">Meine Königin<br>(ملكتي)</div>
+                    <div class="trait-pill">Für immer<br>(للأبد)</div>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <h2 class="section-title">وعد إياد ليكي 💍</h2>
+                <div class="glass-card">
+                    <p>أوعدك إني هفضل مستني اللحظة اللي تجمعنا.. اللحظة اللي هشوفك فيها وأنسى كل البعد ده.. هكون ليكي السند والضهر، ومش هخليكي تحتاجي حاجة أبداً.</p>
+                    <p class="highlight" style="text-align: center; margin-top: 20px;">أنا ليكي وإنتي ليا.. ومفيش قوة في العالم تبعدنا.</p>
+                </div>
+            </section>
+
+            <section class="reveal">
+                <h2 class="section-title">تفاصيلك اللي بعشقها 😍</h2>
+                <div class="traits-container">
+                    <div class="trait-pill">صوتك الدافئ 🎙️</div>
+                    <div class="trait-pill">جمالك الرباني ✨</div>
+                    <div class="trait-pill">حنيتك الزايدة 💖</div>
+                    <div class="trait-pill">شعرك الحرير 💇‍♀️</div>
+                    <div class="trait-pill">عيونك الساحرة 👀</div>
+                    <div class="trait-pill">كلامك اللي بيطمن 💬</div>
+                    <div class="trait-pill">نكدك اللي بحبه 😂</div>
+                    <div class="trait-pill">كرامتك وعزتك 💎</div>
+                    <div class="trait-pill">حبك الصادق ❤️</div>
+                </div>
+            </section>
+
+            <section class="reveal" style="text-align: center;">
+                <h2 class="section-title">دوسي على الهدية الكبيرة 🎁</h2>
+                <div class="gift-trigger" id="giftBtn">🎁</div>
+                
+                <div id="secret-letter">
+                    <h3 style="color: var(--gold); font-size: 2rem; margin-bottom: 25px;">إلى زوجتي المستقبلية صافي ❤️</h3>
+                    <div style="font-size: 1.4rem; line-height: 2.5;">
+                        <p>كل سنة وإنتي طيبة يا قلب وعقل إياد.. النهاردة مش بس عيد ميلادك، النهاردة عيد ميلاد أجمل صدفة حصلت في حياتي.</p>
+                        <p>أنا عارف إن الموقع ده بسيط، بس والله معمول بكل ذرة حب جوايا ليكي. أنا آسف إني مش جنبك دلوقتي عشان أحتفل بيكي وأجبلك أكبر تورته في الدنيا، بس واعديني إننا هنعوض كل ده أول ما نتقابل.</p>
+                        <p>أنا فخور بيكي، وبحب كل حاجة فيكي، ومستحيل أفرط فيكي أبداً.. إنتي "صافي" يعني النقاء كله، وأنا محظوظ بيكي.</p>
+                        <p style="color: var(--pink); font-weight: bold; margin-top: 20px;">بحبك يا أحلى حاجة في الـ 37 يوم.. وفي العمر كله.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer>made with love by إياد حبيبك</footer>
+        </div>
+    </div>
+
+    <script>
+        // VISIBILITY FIX: Trigger reveal early
+        const reveal = () => {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(r => {
+                const windowHeight = window.innerHeight;
+                const elementTop = r.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) { // Trigger 50px before entering view
+                    r.classList.add("active");
+                }
+            });
+        };
+
+        // BUTTON CLICK
+        document.getElementById('enter-btn').onclick = () => {
+            document.getElementById('intro-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro-overlay').style.display = 'none';
+                const main = document.getElementById('main-content');
+                main.style.display = 'block';
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                    reveal(); // Trigger immediate visibility
+                }, 100);
+                document.body.style.overflow = 'auto';
+                initStars();
+            }, 1000);
+        };
+
+        // GIFT TOGGLE
+        document.getElementById('giftBtn').onclick = function() {
+            const letter = document.getElementById('secret-letter');
+            letter.style.display = 'block';
+            this.style.display = 'none';
+            setTimeout(() => letter.scrollIntoView({ behavior: 'smooth' }), 200);
+        };
+
+        window.addEventListener("scroll", reveal);
+
+        // CANVAS BACKGROUND (STARS & HEARTS)
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let elements = [];
+
+        function initStars() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for(let i=0; i<150; i++) {
+                elements.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2,
+                    type: Math.random() > 0.9 ? 'heart' : 'star',
+                    speed: Math.random() * 0.02,
+                    op: Math.random()
+                });
+            }
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            elements.forEach(e => {
+                ctx.globalAlpha = Math.abs(Math.sin(e.op));
+                if(e.type === 'star') {
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath(); ctx.arc(e.x, e.y, e.size, 0, Math.PI*2); ctx.fill();
+                } else {
+                    ctx.fillStyle = '#ff4d6d';
+                    ctx.font = '15px serif'; ctx.fillText('❤', e.x, e.y);
+                }
+                e.op += e.speed;
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.onresize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+    </script>
+</body>
+</html>
