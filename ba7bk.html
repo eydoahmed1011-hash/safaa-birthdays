@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لأغلى حاجة في حياتي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(-45deg, #ffe6fa, #ffcbe6, #ffffff, #f0e6ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #4a4a4a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Background Hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.15);
+            font-size: 2rem;
+            animation: floatUp 10s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Premium Light Card */
+        .love-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 50px 40px;
+            max-width: 650px;
+            width: 90%;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.15), 0 0 0 8px rgba(255, 255, 255, 0.5);
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInCard 1s ease-out forwards 0.3s;
+        }
+
+        @keyframes fadeInCard {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .icon-top {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ff4b72;
+            margin-bottom: 30px;
+        }
+
+        .content {
+            font-size: 1.25rem;
+            line-height: 2.2;
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #ff4b72;
+            font-weight: 800;
+            background: rgba(255, 75, 114, 0.1);
+            padding: 0 5px;
+            border-radius: 5px;
+        }
+
+        /* Modern Soft Button */
+        .magic-btn {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 117, 140, 0.3);
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 117, 140, 0.4);
+            background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);
+        }
+
+        /* Click Effects */
+        .click-heart {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: popHeart 1s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes popHeart {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -150px) scale(1.5); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Generator -->
+    <div id="bg-hearts-container"></div>
+
+    <div class="love-card">
+        <div class="icon-top">💌</div>
+        <h1 class="title">صافي يا حبيبتي</h1>
+        
+        <div class="content">
+            <p>والله العظيم وحياة أغلى حاجة عندي أنا دايما بكون عاوز أكلمك وفي كل ثانية بستنى رسايلك بفارغ الصبر والله العظيم أنا بحبك حب ملوش حدود وانتي أغلى شخص في حياتي كلها ومقدرش أعيش من غيرك</p>
+            
+            <p>أنا بجد بمر بفترة صعبة أوي وتعبان نفسيا لدرجة اني بحس اني ضعيف ومش عارف أعمل حاجة والله كتر حلفاني ده عشان تصدقي اني مستحيل أكون مش عاوز أكلمك بس أنا بجد بعاني كتير النهاردة وحالتي النفسية والصحية وحشة جدا</p>
+            
+            <p>أنا بس ساعات بحاول أخبي تعبي عشان مش عاوزك تشوفيني كده وتزعلي بس والله العظيم ماليش غيرك أرتاح معاه <span class="highlight">أوعدك اني هخف قريب وهتشوفيني أحسن من الأول بكتير وهعوضك عن كل حاجة وحشة حصلت</span></p>
+            
+            <p>أنا بجد اسف وحقك عليا يا حبيبتي والله العظيم أنا بموت فيكي ومحتاجك جنبي</p>
+        </div>
+
+        <button class="magic-btn" onclick="acceptApology(event)">دوسي هنا لو مسمحاني</button>
+    </div>
+
+    <script>
+        // Generate background hearts
+        const bgContainer = document.getElementById('bg-hearts-container');
+        const heartSymbols = ['❤️', '💖', '💕', '🌸', '✨'];
+        
+        for(let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            heart.style.animationDelay = (Math.random() * 5) + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            bgContainer.appendChild(heart);
+        }
+
+        // Button click effect
+        function acceptApology(e) {
+            const btn = document.querySelector('.magic-btn');
+            btn.innerHTML = 'بحبك أوي يا صافي ❤️';
+            
+            // Spawn hearts around the click
+            for(let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    let heart = document.createElement('div');
+                    heart.className = 'click-heart';
+                    heart.innerText = heartSymbols[Math.floor(Math.random() * 3)]; // Use red/pink hearts
+                    
+                    // Start position near the button
+                    heart.style.left = e.clientX + (Math.random() * 100 - 50) + 'px';
+                    heart.style.top = e.clientY + (Math.random() * 50 - 25) + 'px';
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 1000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
