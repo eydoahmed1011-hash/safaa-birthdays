@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لـ صافي 🤎</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-brown: #3E2723;
+            --medium-brown: #5d4037;
+            --light-brown: #8d6e63;
+            --gold: #D4AF37;
+            --cream: #FDF5E6;
+            --red-glow: #ff003c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--dark-brown), #1a100e);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* القلوب الطائرة في الخلفية */
+        .heart {
+            position: absolute;
+            bottom: -10vh;
+            font-size: 1.5rem;
+            color: var(--light-brown);
+            opacity: 0.5;
+            animation: floatUp 8s infinite ease-in;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* حاوية الحمامة الحقيقية */
+        #dove-wrapper {
+            position: fixed;
+            top: 15%;
+            left: -200px;
+            cursor: pointer;
+            z-index: 1000;
+            animation: flyRight 12s linear infinite, bobbing 2s ease-in-out infinite;
+            transition: transform 0.3s;
+        }
+
+        #dove-wrapper:hover { transform: scale(1.1); }
+
+        .real-dove {
+            width: 150px; 
+            height: auto;
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.5));
+        }
+
+        .mini-envelope {
+            position: absolute;
+            top: 20px; 
+            right: -10px; 
+            font-size: 1.8rem;
+            transform: rotate(-15deg);
+        }
+
+        #dove-wrapper::after {
+            content: "دوسي عليا 🤎";
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--cream);
+            background: rgba(0,0,0,0.6);
+            padding: 5px 12px;
+            border-radius: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        #dove-wrapper:hover::after { opacity: 1; }
+
+        @keyframes flyRight {
+            0% { left: -15%; transform: scaleX(1); }
+            49% { left: 115%; transform: scaleX(1); }
+            50% { left: 115%; transform: scaleX(-1); }
+            100% { left: -15%; transform: scaleX(-1); }
+        }
+
+        @keyframes bobbing {
+            0%, 100% { margin-top: 0; }
+            50% { margin-top: -20px; }
+        }
+
+        /* حاوية الظرف الكبير */
+        .envelope-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 320px;
+            height: 220px;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 200;
+            cursor: pointer;
+        }
+
+        .envelope-container.show { transform: translate(-50%, -50%) scale(1); }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #bcaaa4;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            transform-style: preserve-3d;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid var(--light-brown);
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 4;
+        }
+
+        .pocket {
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid #795548;
+            border-right: 160px solid #795548;
+            border-bottom: 110px solid var(--medium-brown);
+            border-radius: 0 0 10px 10px;
+            z-index: 3;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            z-index: 2;
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-container.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-container.open .letter {
+            transform: translateY(-170px) scale(1.6);
+            z-index: 5;
+            height: auto;
+            min-height: 280px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            color: var(--dark-brown);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            margin-top: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease 1s;
+        }
+
+        .envelope-container.open h1 { opacity: 1; }
+        .message-container { min-height: 90px; }
+        
+        .message {
+            color: var(--medium-brown);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-weight: 700;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1rem;
+            background-color: var(--gold);
+            animation: blink 0.7s infinite;
+            opacity: 0;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--dark-brown);
+            font-weight: 800;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        /* زرار المفاجأة */
+        #surprise-btn {
+            margin-top: 15px;
+            padding: 8px 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #b71c1c, #e53935);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(183, 28, 28, 0.4);
+            display: none;
+            animation: pulse 1.5s infinite;
+            transition: transform 0.2s;
+        }
+
+        #surprise-btn:active { transform: scale(0.95); }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(183, 28, 28, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(183, 28, 28, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(183, 28, 28, 0); }
+        }
+
+        /* الشاشة السوداء */
+        #black-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #000;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #black-screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* القلب المكون من كلمات - تعديلات جديدة للملء والتحريك */
+        .heart-mask-container {
+            width: 90vmin;
+            height: 90vmin;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            /* ماسك القلب */
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+            -webkit-mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+
+            /* تظبيط الـ Scroll */
+            overflow-y: auto;
+            scrollbar-width: none; /* إخفاء شريط التمرير في فايرفوكس */
+        }
+
+        .heart-mask-container::-webkit-scrollbar { display: none; /* إخفاء شريط التمرير في كروم */ }
+
+        #black-screen.active .heart-mask-container {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* الستايل الخاص بالكلمات اللي بتتكتب */
+        #heart-words-inner {
+            color: var(--red-glow);
+            font-size: 1.2rem;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            line-height: 1.4;
+            text-align: justify;
+            text-shadow: 0 0 5px rgba(255, 0, 60, 0.8), 0 0 10px rgba(255, 0, 60, 0.5);
+            padding: 10px;
+        }
+
+        .animated-word {
+            display: inline-block;
+            margin-right: 4px;
+            opacity: 0;
+            animation: popWord 0.3s ease-out forwards;
+        }
+
+        @keyframes popWord {
+            0% { opacity: 0; transform: scale(0.5) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة السوداء للمفاجأة -->
+    <div id="black-screen">
+        <div class="heart-mask-container" id="heart-container">
+            <div id="heart-words-inner"></div>
+        </div>
+    </div>
+
+    <!-- الحمامة الحقيقية -->
+    <div id="dove-wrapper">
+        <img src="dove.png" alt="حمامة" class="real-dove" onerror="this.src='https://freepngimg.com/thumb/flying_bird/4-2-flying-bird-png-hd.png'"> 
+        <div class="mini-envelope">✉️</div>
+    </div>
+
+    <!-- الظرف والكارت -->
+    <div class="envelope-container" id="env-container">
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="letter" id="the-letter">
+                <h1>كل عيد أضحى وأنتي عيدي 🤎🐏</h1>
+                
+                <div class="message-container">
+                    <span class="message" id="typewriter-text"></span><span class="cursor" id="cursor"></span>
+                </div>
+
+                <div class="footer" id="footer-signature">
+                    بحبك كنبغيك بزاف <br>
+                    حبيبك، إياد <span style="color: #b71c1c;">❤</span>
+                </div>
+                
+                <button id="surprise-btn">اضغطي هنا للمفاجأة ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء القلوب الطائرة
+        function createHearts() {
+            const heartSymbols = ["🤎", "🤍", "✨", "🧸"];
+            for (let j = 0; j < 30; j++) {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 5 + 4) + "s";
+                heart.style.animationDelay = Math.random() * 5 + "s";
+                document.body.appendChild(heart);
+            }
+        }
+
+        window.onload = () => { createHearts(); };
+
+        const doveWrapper = document.getElementById('dove-wrapper');
+        const envContainer = document.getElementById('env-container');
+        const surpriseBtn = document.getElementById('surprise-btn');
+        const blackScreen = document.getElementById('black-screen');
+        const heartContainer = document.getElementById('heart-container');
+        const heartWordsInner = document.getElementById('heart-words-inner');
+        let isOpened = false;
+
+        doveWrapper.addEventListener('click', function() {
+            this.style.display = 'none';
+            envContainer.classList.add('show');
+        });
+
+        envContainer.addEventListener('click', function() {
+            if (isOpened) return;
+            isOpened = true;
+            this.classList.add('open');
+            document.getElementById('cursor').style.opacity = '1';
+            setTimeout(typeWriter, 1500);
+        });
+
+        const textToType = "إلى روح قلبي وحياتي.. كل سنة وأنتي معايا والنور اللي مالي دنيتي. من يوم 22 سبتمبر وحياتي اتغيرت، وفي 31 مارس اتأكدت إنك أحلى صدفة. عيد أضحى مبارك يا حبيبتي.";
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                document.getElementById("typewriter-text").innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 60);
+            } else {
+                setTimeout(() => {
+                    document.getElementById("footer-signature").style.opacity = "1";
+                    document.getElementById("cursor").style.display = "none";
+                    setTimeout(() => { surpriseBtn.style.display = "block"; }, 800);
+                }, 500);
+            }
+        }
+
+        // حدث زرار المفاجأة - كتابة الكلام جوه القلب وتحريكه
+        surpriseBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); 
+            blackScreen.classList.add('active');
+            
+            // استنى ثانية لحد ما الشاشة السوداء والقلب يظهروا قبل ما تبدأ الكتابة
+            setTimeout(() => {
+                let count = 0;
+                let maxWords = 400; // عدد المرات اللي هتتكتب فيها الجملة عشان تملأ القلب
+                
+                // Interval لكتابة الجملة بشكل سريع ومتكرر
+                let writeInterval = setInterval(() => {
+                    let span = document.createElement('span');
+                    span.className = 'animated-word';
+                    span.innerText = "I LOVE YOU SAFI ❤️ ";
+                    heartWordsInner.appendChild(span);
+                    
+                    // السحر هنا: عمل Auto-Scroll لتحت عشان يبان إن الكلام بيتدفق وبيتحرك!
+                    heartContainer.scrollTop = heartContainer.scrollHeight;
+                    
+                    count++;
+                    if(count >= maxWords) {
+                        clearInterval(writeInterval);
+                    }
+                }, 40); // سرعة نزول الكلمات (40 مللي ثانية)
+            }, 1200);
+        });
+    </script>
+
+</body>
+</html>
